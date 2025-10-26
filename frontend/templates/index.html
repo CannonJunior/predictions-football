@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Predictions - NFL 2024-2025 Season</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Football Predictions - NFL</h1>
+            <p class="subtitle">Advanced Analytics with Performance Tracking</p>
+        </header>
+
+        <!-- Year and Week Selector -->
+        <div class="week-selector">
+            <label for="season-select">Select Year:</label>
+            <select id="season-select">
+                <!-- Populated by JavaScript -->
+            </select>
+            <label for="week-select">Select Week:</label>
+            <select id="week-select">
+                <!-- Populated by JavaScript -->
+            </select>
+            <button id="refresh-btn" class="refresh-btn">↻ Refresh</button>
+        </div>
+
+        <!-- Analytics Performance Summary -->
+        <div class="performance-summary">
+            <h3>Analytics Performance (All Completed Games)</h3>
+            <div id="performance-cards" class="performance-cards">
+                <div class="loading-text">Loading performance data...</div>
+            </div>
+        </div>
+
+        <!-- Analytics Selector -->
+        <div class="analytics-selector">
+            <h3>Select Analytics to Display (Click names for details)</h3>
+            <div id="analytics-list" class="analytics-list">
+                <!-- Populated by JavaScript -->
+            </div>
+            <button id="apply-analytics-btn" class="apply-btn">Apply Selection</button>
+        </div>
+
+        <!-- Loading & Error -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading matchups...</p>
+        </div>
+        <div id="error" class="error hidden"></div>
+
+        <!-- Matchups Table -->
+        <div id="matchups-container">
+            <h3 id="matchups-title">Week Matchups</h3>
+            <table id="matchups-table">
+                <thead>
+                    <tr id="table-header-row">
+                        <th>Date</th>
+                        <th>Away</th>
+                        <th>Home</th>
+                        <th>Spread</th>
+                        <th>O/U</th>
+                        <!-- Analytics columns dynamically added -->
+                        <th class="consensus-col">Consensus</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody id="matchups-body">
+                    <!-- Populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Analytics Details Modal -->
+    <div id="analytic-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" data-modal="analytic-modal">&times;</span>
+            <h2 id="modal-title">Analytic Details</h2>
+            <p id="modal-description"></p>
+            <h3>Methodology:</h3>
+            <ol id="modal-methodology"></ol>
+            <h3>Formula:</h3>
+            <pre id="modal-formula"></pre>
+            <div class="modal-columns">
+                <div>
+                    <h4>Strengths:</h4>
+                    <ul id="modal-strengths"></ul>
+                </div>
+                <div>
+                    <h4>Weaknesses:</h4>
+                    <ul id="modal-weaknesses"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prediction Calculation Modal -->
+    <div id="calculation-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" data-modal="calculation-modal">&times;</span>
+            <h2 id="calc-modal-title">Prediction Calculation</h2>
+            <div id="calc-modal-body">
+                <div class="calc-section">
+                    <h3>Formula:</h3>
+                    <pre id="calc-formula"></pre>
+                </div>
+                <div class="calc-section">
+                    <h3 id="calc-home-title">Home Team Calculation:</h3>
+                    <pre id="calc-home-calculation"></pre>
+                </div>
+                <div class="calc-section">
+                    <h3 id="calc-away-title">Away Team Calculation:</h3>
+                    <pre id="calc-away-calculation"></pre>
+                </div>
+                <div class="calc-section">
+                    <h3>Final Comparison:</h3>
+                    <p id="calc-final-comparison"></p>
+                </div>
+                <div id="calc-extra-info" class="calc-section">
+                    <!-- Additional calculation details -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

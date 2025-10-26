@@ -1,0 +1,92 @@
+# Football Predictions Application Configuration
+# DO NOT commit this file with actual API keys - use environment variables for sensitive data
+
+# Server Configuration
+server:
+  port: 7474
+  host: "127.0.0.1"
+  debug: true
+
+# API Keys (Use environment variables in production)
+api_keys:
+  # Get your free API key from: https://the-odds-api.com/
+  odds_api_key: "${ODDS_API_KEY}"  # Set via environment variable
+
+# The Odds API Configuration
+odds_api:
+  base_url: "https://api.the-odds-api.com/v4"
+  sport: "americanfootball_nfl"
+  regions: "us"
+  markets: "h2h,spreads,totals"
+  odds_format: "american"
+
+# NFL Data Configuration
+nfl_data:
+  # Current season to fetch
+  current_season: 2025
+  # How many seasons of historical data to cache
+  historical_seasons: 3
+  # Cache directory for NFL data
+  cache_dir: "./cache"
+  # Cache expiration in hours
+  cache_expiration_hours: 24
+
+# NCAAF Data Configuration (for future implementation)
+ncaaf_data:
+  current_season: 2024
+  cache_dir: "./cache"
+  cache_expiration_hours: 24
+
+# Analytics Configuration
+analytics:
+  # Analytics #1: Simple Greedy Analysis
+  simple_analysis:
+    enabled: true
+    metrics:
+      - "win_percentage"
+      - "point_differential"
+      - "yardage_differential"
+
+  # Analytics #2: Comparative Statistics (Elo, EPA)
+  comparative_analysis:
+    enabled: true
+    elo:
+      k_factor: 20
+      initial_rating: 1500
+      home_advantage: 65
+    epa:
+      enabled: true
+      min_plays: 100
+
+  # Analytics #3: Offensive/Defensive Line Quality
+  line_analysis:
+    enabled: true
+    metrics:
+      offensive_line:
+        - "sacks_allowed"
+        - "qb_pressures_allowed"
+        - "run_blocking_efficiency"
+      defensive_line:
+        - "sacks_created"
+        - "qb_pressures_created"
+        - "run_defense_efficiency"
+
+  # Additional Advanced Analytics (Future)
+  advanced_analysis:
+    coordinator_quality: false
+    scheme_matching: false
+    pass_chart_analysis: false
+
+# Frontend Configuration
+frontend:
+  default_league: "NFL"
+  leagues:
+    - "NFL"
+    - "NCAAF"
+  refresh_interval_seconds: 300  # Auto-refresh every 5 minutes
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/app.log"

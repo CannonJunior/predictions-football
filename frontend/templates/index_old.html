@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Predictions - NFL & NCAAF</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- D3.js from Observable -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Football Predictions</h1>
+            <p class="subtitle">Advanced Analytics for NFL and NCAAF</p>
+        </header>
+
+        <!-- League Tabs -->
+        <div class="tabs">
+            <button class="tab-button active" data-league="nfl">NFL</button>
+            <button class="tab-button" data-league="ncaaf">NCAAF</button>
+        </div>
+
+        <!-- Season and Week Info -->
+        <div class="info-bar">
+            <div id="season-info">
+                <span class="label">Season:</span>
+                <span id="season-value">-</span>
+            </div>
+            <div id="week-info">
+                <span class="label">Week:</span>
+                <span id="week-value">-</span>
+            </div>
+            <button id="refresh-btn" class="refresh-btn">↻ Refresh Data</button>
+        </div>
+
+        <!-- Analytics Info -->
+        <div class="analytics-info">
+            <h3>Active Analytics</h3>
+            <div class="analytics-cards">
+                <div class="analytic-card">
+                    <div class="analytic-number">1</div>
+                    <div class="analytic-content">
+                        <h4 id="analytic-1-name">Loading...</h4>
+                        <p id="analytic-1-desc">Loading...</p>
+                    </div>
+                </div>
+                <div class="analytic-card">
+                    <div class="analytic-number">2</div>
+                    <div class="analytic-content">
+                        <h4 id="analytic-2-name">Loading...</h4>
+                        <p id="analytic-2-desc">Loading...</p>
+                    </div>
+                </div>
+                <div class="analytic-card">
+                    <div class="analytic-number">3</div>
+                    <div class="analytic-content">
+                        <h4 id="analytic-3-name">Loading...</h4>
+                        <p id="analytic-3-desc">Loading...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading matchups...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error" class="error hidden"></div>
+
+        <!-- Matchups Table -->
+        <div id="matchups-container">
+            <table id="matchups-table">
+                <thead>
+                    <tr>
+                        <th>Week</th>
+                        <th>Date/Time</th>
+                        <th>Away Team</th>
+                        <th>Home Team</th>
+                        <th>Betting Favorite</th>
+                        <th>Spread</th>
+                        <th>Over/Under</th>
+                        <th>Analytics #1</th>
+                        <th>Analytics #2</th>
+                        <th>Analytics #3</th>
+                        <th class="consensus-col">Consensus</th>
+                    </tr>
+                </thead>
+                <tbody id="matchups-body">
+                    <!-- Populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Confidence Visualization -->
+        <div id="confidence-viz" class="viz-container">
+            <h3>Prediction Confidence Comparison</h3>
+            <div id="confidence-chart"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
